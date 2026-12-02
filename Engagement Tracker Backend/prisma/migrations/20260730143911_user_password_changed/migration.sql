@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "AuditActions" ADD VALUE 'USER_PASSWORD_CHANGED';

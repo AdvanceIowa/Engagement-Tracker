@@ -1,0 +1,9 @@
+import { IsNotEmpty, IsString } from "class-validator"
+import { Trim } from "src/decorator/trim.decorator"
+
+export class ProgramDto {
+    @IsString()
+    @Trim()
+    @IsNotEmpty()
+    name!: string
+}

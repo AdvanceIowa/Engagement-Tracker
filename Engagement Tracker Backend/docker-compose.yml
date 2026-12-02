@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: engagement_tracker
+    ports:
+      - "5432:5432"
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+
+networks:
+  engagement-tracker:

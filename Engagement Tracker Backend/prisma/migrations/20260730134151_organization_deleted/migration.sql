@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "AuditActions" ADD VALUE 'ORGANIZATION_DELETED';

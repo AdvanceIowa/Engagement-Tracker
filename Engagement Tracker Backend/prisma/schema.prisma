@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  STAFF
+}
+
+enum EngagementStatus {
+  PLANNED
+  COMPLETED
+  CANCELLED
+}
+
+enum FieldInputType {
+  TEXT
+  TEXTAREA
+  NUMBER
+  DATE
+  BOOLEAN
+  SELECT
+}
+
+model InvitationToken {
+  id              String          @id @default(cuid())
+  token           String
+  expiresAt       DateTime
+  
+  userId          String          @unique
+  user            User            @relation(fields: [userId], references: [id])
+}
+
+model User {
+  id            String              @id @default(cuid())
+  email         String              @unique
+  password      String?
+  firstName     String
+  lastName      String
+
+  role          UserRole            @default(STAFF)
+
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  deletedAt     DateTime?
+
+  engagements   Engagement[]
+  token         ForgotPasswordToken?
+  verificationToken                 InvitationToken?
+}
+
+model ForgotPasswordToken {
+  id              String          @id @default(cuid())
+  token           String
+  userId          String          @unique
+  expiresAt       DateTime
+  
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Organization {
+  id                      String              @id @default(cuid())
+  name                    String
+  website                 String?
+  phone                   String?
+
+  address                 String?
+  city                    String?
+  state                   String?
+  zipCode                 String?
+  county                  String?
+
+  notes                   String?
+
+  industryId              String?
+  industry                Industry?             @relation(fields: [industryId], references: [id], onDelete: SetNull)
+
+  createdAt               DateTime              @default(now())
+  updatedAt               DateTime              @updatedAt
+  deletedAt               DateTime?
+
+  contacts                Contact[]
+  engagements             Engagement[]
+
+  @@index([name])
+  @@index([industryId])
+}
+
+model Industry {
+  id                      String              @id @default(cuid())
+  name                    String              @unique
+  isActive                Boolean             @default(true)
+
+  organizations           Organization[]
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+}
+
+model Contact {
+  id                      String              @id @default(cuid())
+  firstName               String
+  lastName                String
+  title                   String?
+  email                   String?
+  phone                   String?
+
+  organizationId          String
+  organization            Organization        @relation(fields: [organizationId], references: [id])
+  
+  engagements             Engagement[]
+
+  createdAt               DateTime             @default(now())
+  updatedAt               DateTime             @updatedAt
+  deletedAt               DateTime?
+
+  @@index([lastName])
+  @@index([email])
+}
+
+model Program {
+  id                      String              @id @default(cuid())
+  name                    String              @unique
+  engagements             Engagement[]
+  isActive                Boolean             @default(true)
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+}
+
+model Counseling {
+  id                      String              @id @default(cuid())
+  name                    String              @unique
+  engagements             Engagement[]
+  isActive                Boolean             @default(true)
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+}
+
+model Category {
+  id                      String              @id @default(cuid())
+  key                     String              @unique
+  name                    String              @unique
+  description             String?
+  isActive                Boolean             @default(true)
+
+  fields                  CategoryField[]
+  engagements             Engagement[]
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+}
+
+model CategoryField {
+  id                      String              @id @default(cuid())
+
+  categoryId              String
+  category                Category            @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  label                   String
+  key                     String
+  inputType               FieldInputType      @default(TEXT)
+  required                Boolean             @default(false)
+  options                 String[]
+  order                   Int                 @default(0)
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+
+  @@unique([categoryId, key])
+}
+
+model Engagement {
+  id                      String              @id @default(cuid())
+
+  programs                Program[]
+  counselings             Counseling[]
+  faculty                 Faculty[]
+  contacts                Contact[]
+
+  categoryId              String
+  category                Category            @relation(fields: [categoryId], references: [id])
+  status                  EngagementStatus    @default(COMPLETED)
+  date                    DateTime
+
+  notes                   String?
+
+  venueAddress            String?
+  venueCity               String?
+  venueState              String?
+  venueZipCode            String?
+  venueCounty             String?
+
+  organizationId          String?
+  organization            Organization?       @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+
+  createdById             String
+  createdBy               User                @relation(fields: [createdById], references: [id])
+
+  speaking                SpeakingDetails?
+  organizational          OrganizationalDetails?
+  business                BusinessAssistanceDetails?
+  attachment              Attachment[]
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+  deletedAt               DateTime?
+
+  @@index([date])
+  @@index([venueCounty])
+  @@index([categoryId])
+  @@index([createdById])
+  @@index([organizationId])
+}
+
+model SpeakingDetails {
+  id                      String              @id @default(cuid())
+
+  engagementId            String              @unique
+  engagement              Engagement          @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  
+  presentationName        String
+  isVirtual               Boolean             @default(false)
+
+  studentParticipants     Int                 @default(0)
+  nonStudentParticipants  Int                 @default(0)
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+}
+
+model Faculty {
+  id                      String              @id @default(cuid())
+  name                    String
+  email                   String?
+  phone                   String?
+  area                    String
+
+  engagements             Engagement[]
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+  deletedAt               DateTime?
+
+  @@index([name])
+}
+
+model OrganizationalDetails {
+  id                     String               @id @default(cuid())
+
+  engagementId           String               @unique
+  engagement             Engagement           @relation(fields: [engagementId], references:[id], onDelete: Cascade)
+
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+}
+
+model BusinessAssistanceDetails {
+  id                     String                @id @default(cuid())
+
+  engagementId           String                @unique
+  engagement             Engagement            @relation(fields: [engagementId], references:[id], onDelete: Cascade)
+
+  fullTimeEmployeeCount  Int
+  partTimeEmployeeCount  Int
+
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
+}
+
+model Attachment {
+  id                     String                @id @default(cuid())
+
+  engagementId           String                
+  engagement             Engagement            @relation(fields: [engagementId], references:[id], onDelete: Cascade)
+
+  originalFileName       String
+  url                    String
+  publicId               String
+  uploadedAt             DateTime              @default(now())
+}
