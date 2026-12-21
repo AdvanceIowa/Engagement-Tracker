@@ -1,5 +1,5 @@
 import { IsBoolean, IsInt, IsNotEmpty, IsOptional, IsString, Min } from "class-validator";
-import { Trim } from "src/decorator";
+import { Trim } from "../../decorator";
 
 export class SpeakingDetailsDto {
     @IsString()

@@ -1,6 +1,6 @@
 import { BadRequestException, Controller, Get, Param, Query, Res, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
-import { JwtGuard } from 'src/auth/guard';
+import { JwtGuard } from '../auth/guard';
 import { ReportService } from './report.service';
 import { reportFilename, toPdf, toXlsx } from './report.exporter';
 import { REPORT_IDS, type ReportId } from './report.types';

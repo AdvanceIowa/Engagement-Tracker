@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { EngagementController } from './engagement.controller';
 import { EngagementService } from './engagement.service';
-import { PrismaModule } from 'src/prisma/prisma.module';
-import { AuditModule } from 'src/audit/audit.module';
-import { AttachmentModule } from 'src/attachment/attachment.module';
+import { PrismaModule } from '../prisma/prisma.module';
+import { AuditModule } from '../audit/audit.module';
+import { AttachmentModule } from '../attachment/attachment.module';
 
 @Module({
   imports: [AuditModule, PrismaModule, AttachmentModule],

@@ -1,8 +1,8 @@
 import { ConflictException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { CategoryField, User } from 'generated/prisma/client';
+import { CategoryField, User } from '../../generated/prisma/client';
 import type { Request } from 'express';
-import { AuditService } from 'src/audit/audit.service';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { CategoryFieldDto } from './dto/category-field.dto';
 
 @Injectable()

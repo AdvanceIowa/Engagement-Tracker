@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Request } from 'express';
-import type { User } from 'generated/prisma/client';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { AuditService } from 'src/audit/audit.service';
+import type { User } from '../../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
 import { OrganizationDto } from './dto/organization.dto';
 
 @Injectable()

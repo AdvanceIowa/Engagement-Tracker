@@ -1,8 +1,8 @@
 import { Controller, Param, UseGuards } from '@nestjs/common';
 import { AuditService } from './audit.service';
 import { Get } from '@nestjs/common';
-import { JwtGuard } from 'src/auth/guard/jwt.guard';
-import { AdminGuard } from 'src/user/guard/admin.guard';
+import { JwtGuard } from '../auth/guard/jwt.guard';
+import { AdminGuard } from '../user/guard/admin.guard';
 
 @UseGuards(AdminGuard)
 @UseGuards(JwtGuard)

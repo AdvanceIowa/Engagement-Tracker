@@ -1,9 +1,9 @@
 import { Body, Controller, Delete, Get, Param, Post, Req, UseGuards } from '@nestjs/common';
 import { OrganizationalDetailsService } from './organizational-details.service';
-import { GetUser } from 'src/auth/decorator/get-user.decorator';
+import { GetUser } from '../auth/decorator/get-user.decorator';
 import { OrganizationalDetailsDto } from './dto/organizational-details.dto';
 import type { Request } from 'express';
-import { JwtGuard } from 'src/auth/guard/jwt.guard';
+import { JwtGuard } from '../auth/guard/jwt.guard';
 
 @UseGuards(JwtGuard)
 @Controller('organizational-details')

@@ -1,5 +1,5 @@
 import { IsNotEmpty, IsString } from "class-validator"
-import { Trim } from "src/decorator/trim.decorator"
+import { Trim } from "../../decorator/trim.decorator"
 
 export class ProgramDto {
     @IsString()

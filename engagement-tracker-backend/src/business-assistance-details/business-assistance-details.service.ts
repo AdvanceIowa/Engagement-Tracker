@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { BusinessAssistanceDetails, User } from 'generated/prisma/client';
-import { AuditService } from 'src/audit/audit.service';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { BusinessAssistanceDetails, User } from '../../generated/prisma/client';
+import { AuditService } from '../audit/audit.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { BusinessAssistanceDetailsDto } from './dto/business-assistance-details.dto';
 import type { Request } from 'express';
 

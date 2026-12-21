@@ -1,6 +1,6 @@
 import { Transform } from "class-transformer";
 import { IsBoolean, IsOptional, IsString } from "class-validator";
-import { Trim } from "src/decorator";
+import { Trim } from "../../decorator";
 
 export class OrganizationFilterDto {
     @IsOptional()

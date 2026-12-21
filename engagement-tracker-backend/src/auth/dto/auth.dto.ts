@@ -1,5 +1,5 @@
 import { IsEmail, IsNotEmpty, IsString, MinLength } from "class-validator";
-import { Lowercase, Trim } from "src/decorator";
+import { Lowercase, Trim } from "../../decorator";
 
 export class LogInDto {
   @IsNotEmpty()

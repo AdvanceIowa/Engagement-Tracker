@@ -1,6 +1,6 @@
 import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
-import { UserRole } from "generated/prisma/enums";
-import { Lowercase, Trim } from "src/decorator";
+import { UserRole } from "../../../generated/prisma/enums";
+import { Lowercase, Trim } from "../../decorator";
 
 export class UserDto {
     @IsString()

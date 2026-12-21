@@ -1,10 +1,10 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { UpdateProfileDto, UpdateUserDto, UserDto } from './dto/user.dto';
 import { randomBytes } from "crypto";
-import { EmailService } from 'src/email/email.service';
-import { Prisma } from 'generated/prisma/client';
-import { AuditService } from 'src/audit/audit.service';
+import { EmailService } from '../email/email.service';
+import { Prisma } from '../../generated/prisma/client';
+import { AuditService } from '../audit/audit.service';
 
 @Injectable()
 export class UserService {

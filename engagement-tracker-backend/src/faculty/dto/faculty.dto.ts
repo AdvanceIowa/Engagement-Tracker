@@ -1,5 +1,5 @@
 import { IsEmail, IsNotEmpty, IsOptional, IsString } from "class-validator";
-import { Trim } from "src/decorator";
+import { Trim } from "../../decorator";
 
 export class FacultyDto {
     @IsString()

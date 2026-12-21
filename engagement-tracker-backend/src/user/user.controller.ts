@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
-import type { User } from 'generated/prisma/browser';
-import { GetUser } from 'src/auth/decorator';
-import { JwtGuard } from 'src/auth/guard';
+import type { User } from '../../generated/prisma/browser';
+import { GetUser } from '../auth/decorator';
+import { JwtGuard } from '../auth/guard';
 import { UserService } from './user.service';
 import { AdminGuard } from './guard';
 import { UpdateProfileDto, UpdateUserDto, UserDto } from './dto/user.dto';

@@ -1,5 +1,5 @@
 import { PrismaClient } from '../generated/prisma/client';
-import { UserRole } from 'generated/prisma/client';
+import { UserRole } from '../generated/prisma/client';
 import * as argon from 'argon2';
 import { PrismaPg } from '@prisma/adapter-pg';
 import "dotenv/config"

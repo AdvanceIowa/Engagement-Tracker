@@ -1,6 +1,6 @@
 import { IsArray, IsBoolean, IsEnum, IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator";
-import { FieldInputType } from "generated/prisma/enums";
-import { Trim } from "src/decorator";
+import { FieldInputType } from "../../../generated/prisma/enums";
+import { Trim } from "../../decorator";
 
 export class CategoryFieldDto {
     @IsString()

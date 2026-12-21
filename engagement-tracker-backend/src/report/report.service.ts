@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { IOWA_COUNTIES, US_STATES, currentFiscalYear, fiscalYearRange, matchCounty, matchStateCode } from './geo';
 import type { Cell, Report, ReportId, ReportSheet } from './report.types';
 

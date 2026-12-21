@@ -1,9 +1,9 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Req, UploadedFiles, UseGuards, UseInterceptors } from '@nestjs/common';
 import { EngagementService } from './engagement.service';
-import { GetUser } from 'src/auth/decorator/get-user.decorator';
+import { GetUser } from '../auth/decorator/get-user.decorator';
 import { EngagementDto } from './dto/engagement.dto';
 import type { Request } from 'express';
-import { JwtGuard } from 'src/auth/guard/jwt.guard';
+import { JwtGuard } from '../auth/guard/jwt.guard';
 import { FilesInterceptor } from '@nestjs/platform-express';
 
 const MAX_ATTACHMENT_SIZE_BYTES = 15 * 1024 * 1024;

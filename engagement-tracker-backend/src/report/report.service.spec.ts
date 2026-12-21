@@ -4,7 +4,7 @@ import { ReportService } from './report.service';
 import { fiscalYearRange, matchCounty, matchStateCode } from './geo';
 import { toXlsx, reportFilename } from './report.exporter';
 
-jest.mock('src/prisma/prisma.service', () => ({ PrismaService: class {} }));
+jest.mock('../prisma/prisma.service', () => ({ PrismaService: class {} }));
 // pdfkit's ESM-only dependency (fontkit) can't load under ts-jest; PDF output is covered by a live check instead.
 jest.mock('pdfkit', () => class {});
 

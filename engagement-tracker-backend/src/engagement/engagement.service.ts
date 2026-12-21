@@ -1,10 +1,10 @@
 import { Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { Engagement, User } from 'generated/prisma/client';
-import { AuditService } from 'src/audit/audit.service';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { Engagement, User } from '../../generated/prisma/client';
+import { AuditService } from '../audit/audit.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { EngagementDto } from './dto/engagement.dto';
 import type { Request } from 'express';
-import { AttachmentService } from 'src/attachment/attachment.service';
+import { AttachmentService } from '../attachment/attachment.service';
 
 @Injectable()
 export class EngagementService {

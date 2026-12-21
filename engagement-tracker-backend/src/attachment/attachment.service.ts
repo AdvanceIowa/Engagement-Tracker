@@ -1,9 +1,9 @@
 import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { Attachment, User } from 'generated/prisma/client';
-import { AuditService } from 'src/audit/audit.service';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { CloudinaryService } from 'src/cloudinary/cloudinary.service';
-import { UploadableFile } from 'src/cloudinary/interface';
+import { Attachment, User } from '../../generated/prisma/client';
+import { AuditService } from '../audit/audit.service';
+import { PrismaService } from '../prisma/prisma.service';
+import { CloudinaryService } from '../cloudinary/cloudinary.service';
+import { UploadableFile } from '../cloudinary/interface';
 import type { Request } from 'express';
 
 @Injectable()

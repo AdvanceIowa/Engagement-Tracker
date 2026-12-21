@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ProgramController } from './program.controller';
 import { ProgramService } from './program.service';
-import { AuditModule } from 'src/audit/audit.module';
+import { AuditModule } from '../audit/audit.module';
 
 @Module({
   controllers: [ProgramController],

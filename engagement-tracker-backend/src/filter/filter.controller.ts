@@ -1,6 +1,6 @@
 import { Controller, Get, Query, UseGuards } from '@nestjs/common';
-import { JwtGuard } from 'src/auth/guard';
-import { AdminGuard } from 'src/user/guard/admin.guard';
+import { JwtGuard } from '../auth/guard';
+import { AdminGuard } from '../user/guard/admin.guard';
 import { FilterService } from './filter.service';
 import { AuditFilterDto, CategoryFilterDto, ContactFilterDto, FilterDto, IndustryFilterDto, OrganizationFilterDto, ProgramFilterDto, UserFilterDto } from './dto';
 

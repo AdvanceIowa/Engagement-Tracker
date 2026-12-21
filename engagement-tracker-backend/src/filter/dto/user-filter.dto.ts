@@ -1,7 +1,7 @@
 import { Transform } from "class-transformer";
 import { IsBoolean, IsEnum, IsOptional, IsString } from "class-validator";
-import { UserRole } from "generated/prisma/enums";
-import { Trim } from "src/decorator";
+import { UserRole } from "../../../generated/prisma/enums";
+import { Trim } from "../../decorator";
 
 export class UserFilterDto {
     @IsOptional()

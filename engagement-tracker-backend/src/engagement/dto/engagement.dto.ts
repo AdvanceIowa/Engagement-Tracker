@@ -1,7 +1,7 @@
 import { Type } from "class-transformer";
 import { ArrayNotEmpty, IsArray, IsDate, IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
-import { EngagementStatus } from "generated/prisma/client";
-import { Trim } from "src/decorator";
+import { EngagementStatus } from "../../../generated/prisma/client";
+import { Trim } from "../../decorator";
 
 export class EngagementDto {
     @IsArray()

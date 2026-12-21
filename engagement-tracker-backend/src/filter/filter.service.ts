@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { AuditService } from 'src/audit/audit.service';
+import { PrismaService } from '../prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
 import { AuditFilterDto, CategoryFilterDto, ContactFilterDto, FilterDto, IndustryFilterDto, OrganizationFilterDto, ProgramFilterDto, UserFilterDto } from './dto';
 
 @Injectable()

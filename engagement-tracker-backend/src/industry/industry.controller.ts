@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
-import type { User } from 'generated/prisma/client';
-import { GetUser } from 'src/auth/decorator';
+import type { User } from '../../generated/prisma/client';
+import { GetUser } from '../auth/decorator';
 import { IndustryService } from './industry.service';
 import { IndustryDto } from './dto/industry.dto';
 import type { Request } from 'express';
-import { JwtGuard } from 'src/auth/guard';
+import { JwtGuard } from '../auth/guard';
 
 @UseGuards(JwtGuard)
 @Controller('industries')

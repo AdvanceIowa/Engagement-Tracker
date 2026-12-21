@@ -1,8 +1,8 @@
 import { ConflictException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { Industry, User } from 'generated/prisma/client';
+import { Industry, User } from '../../generated/prisma/client';
 import type { Request } from 'express';
-import { AuditService } from 'src/audit/audit.service';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { IndustryDto } from './dto/industry.dto';
 
 @Injectable()

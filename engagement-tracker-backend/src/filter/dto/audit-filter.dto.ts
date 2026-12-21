@@ -1,7 +1,7 @@
 import { Type } from "class-transformer";
 import { IsDate, IsIn, IsOptional, IsString } from "class-validator";
-import { AuditActions } from "src/audit/mongodb/audit.schema";
-import { Trim } from "src/decorator";
+import { AuditActions } from "../../audit/mongodb/audit.schema";
+import { Trim } from "../../decorator";
 
 export class AuditFilterDto {
     @IsOptional()

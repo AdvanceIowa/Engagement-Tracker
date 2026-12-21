@@ -1,16 +1,16 @@
 import { BadRequestException, ForbiddenException, Injectable, InternalServerErrorException, NotAcceptableException, UnauthorizedException } from '@nestjs/common';
 import { Response } from 'express';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { ChangeForgottenPasswordDto, ChangePasswordDto, ForgotPasswordDto, LogInDto, SetFirstTimePassword } from './dto';
 import * as argon from "argon2";
-import { COOKIE_OPTIONS } from 'src/reusable';
+import { COOKIE_OPTIONS } from '../reusable';
 import { ConfigService } from '@nestjs/config';
 import { JsonWebTokenError, JwtService, TokenExpiredError } from "@nestjs/jwt";
-import { User } from 'generated/prisma/client';
-import { EmailService } from 'src/email/email.service';
-import { UserService } from 'src/user/user.service';
+import { User } from '../../generated/prisma/client';
+import { EmailService } from '../email/email.service';
+import { UserService } from '../user/user.service';
 import { Request } from 'express';
-import { AuditService } from 'src/audit/audit.service';
+import { AuditService } from '../audit/audit.service';
 
 const RESET_PASSWORD_EXPIRES_MS = "10m";
 

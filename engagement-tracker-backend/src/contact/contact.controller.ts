@@ -1,9 +1,9 @@
 import { Controller, Delete, Param, Patch, Post, Get, Body, UseGuards } from '@nestjs/common';
 import { ContactService } from './contact.service';
-import { GetUser } from 'src/auth/decorator';
-import type { User } from 'generated/prisma/client';
+import { GetUser } from '../auth/decorator';
+import type { User } from '../../generated/prisma/client';
 import { ContactDto } from './dto/contact.dto';
-import { JwtGuard } from 'src/auth/guard';
+import { JwtGuard } from '../auth/guard';
 
 @UseGuards(JwtGuard)
 @Controller('contacts')
