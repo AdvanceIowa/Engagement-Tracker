@@ -5,7 +5,7 @@ import { ValidationPipe } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 
-async function bootstrap() {
+async function createApp() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const isProd = process.env.NODE_ENV === 'production';
 
@@ -33,6 +33,22 @@ async function bootstrap() {
   });
   app.use(cookieParser());
 
-  await app.listen(process.env.PORT ?? 3333);
+  return app;
 }
-bootstrap();
+
+// Vercel runs this file as a serverless function: it needs an exported request handler
+// instead of a listening server. The app is created once and reused across warm invocations.
+let handlerReady: Promise<(req: unknown, res: unknown) => void> | undefined;
+
+export default async function handler(req: unknown, res: unknown) {
+  handlerReady ??= createApp().then(async (app) => {
+    await app.init();
+    return app.getHttpAdapter().getInstance();
+  });
+  return (await handlerReady)(req, res);
+}
+
+// Everywhere else (local dev, Render, Docker...) start a normal HTTP server.
+if (!process.env.VERCEL) {
+  createApp().then((app) => app.listen(process.env.PORT ?? 3333));
+}
