@@ -2,7 +2,7 @@ import { Global, Module } from '@nestjs/common';
 import { PrismaService, withSoftDeletes } from './prisma.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from 'generated/prisma/client';
+import { PrismaClient } from '../../generated/prisma/client';
 
 @Global()
 @Module({
