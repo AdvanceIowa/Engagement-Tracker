@@ -1,19 +1,41 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Resend } from "resend";
 
 @Injectable()
 export class EmailService {
-    private readonly resend: Resend;
-    constructor(private config: ConfigService) {
-        this.resend = new Resend(this.config.get("RESEND_API_KEY"));
+    constructor(private config: ConfigService) {}
+
+    /**
+     * Sends through the EmailJS REST API. The EmailJS template must use these variables:
+     *   To: {{to_email}} · From email: {{from_email}} · Subject: {{subject}} · Body: {{{html}}} (triple braces = unescaped HTML)
+     * Server-side calls also require "Allow EmailJS API for non-browser applications"
+     * (EmailJS dashboard > Account > Security) and the private key as accessToken.
+     */
+    private async send({ to, subject, html }: { to: string; subject: string; html: string }) {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                service_id: this.config.get('EMAILJS_SERVICE_ID'),
+                template_id: this.config.get('EMAILJS_TEMPLATE_ID'),
+                user_id: this.config.get('EMAILJS_PUBLIC_KEY'),
+                accessToken: this.config.get('EMAILJS_PRIVATE_KEY'),
+                template_params: {
+                    to_email: to,
+                    from_email: this.config.get('EMAILJS_FROM_EMAIL'),
+                    from_name: 'Advance Iowa',
+                    subject,
+                    html,
+                },
+            }),
+        });
+        if (!res.ok) throw new Error(`EmailJS ${res.status}: ${await res.text()}`);
     }
 
     async sendWelcomingEmail(email: string, name: string) {
     try {
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
-            to: "angelsfeliz@hotmail.com",
+        await this.send({
+            to: email,
             subject: 'Welcome to the Advance Iowa Engagement Tracking System',
             html: `
                 <div style="font-family: Arial, sans-serif; max-width:600px; margin:0 auto;">
@@ -56,9 +78,8 @@ export class EmailService {
         try {
             const invitationUrl = `${this.config.get('FRONTEND_URL')}/set-password?token=${token}`;
 
-            await this.resend.emails.send({
-                from: 'onboarding@resend.dev',
-                to: "angelsfeliz@hotmail.com",
+            await this.send({
+                to: email,
                 subject: 'You have been invited to Advance Iowa Engagement Tracking System',
                 html: `
                     <div style="font-family: Arial, sans-serif; max-width:600px; margin:0 auto;">
@@ -119,9 +140,8 @@ export class EmailService {
 
     async sendForgotPasswordEmail(token: string, email: string) {
         try {
-            await this.resend.emails.send({
-                from: 'onboarding@resend.dev',
-                to: "angelsfeliz@hotmail.com",
+            await this.send({
+                to: email,
                 subject: 'Reset Your Password',
                 html: `
                     <div style="font-family: Arial, sans-serif; max-width:600px; margin:0 auto;">
@@ -185,9 +205,8 @@ export class EmailService {
 
     async sendOnRestoreAccountEmail(email: string) {
     try {
-        await this.resend.emails.send({
-            from: 'onboarding@resend.dev',
-            to: "angelsfeliz@hotmail.com",
+        await this.send({
+            to: email,
             subject: 'Your account has been restored',
             html: `
                 <div style="font-family: Arial, sans-serif; max-width:600px; margin:0 auto;">
